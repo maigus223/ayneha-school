@@ -114,7 +114,7 @@ fun EcranChiffres(retour: () -> Unit) {
                             Text(enLettres, color = Palette.Encre, fontSize = 16.sp)
                             Spacer(Modifier.height(6.dp))
                             AynehaParagraphes(
-                                listOf(Transcripteur.transcrire(enLettres).flatten().map { it.points }),
+                                listOf(NombresSonghay.ayneha(nombre) ?: emptyList()),
                                 Modifier.fillMaxWidth(),
                                 tailleSp = 26f
                             )

@@ -60,7 +60,7 @@ fun EcranAccueil(ouvrir: (Ecran) -> Unit) {
         Section("Tracer", "Écrire avec le doigt", a.str(a.lettre("I").base), Ecran.Tracer()),
         Section("Quiz", "6 jeux", a.str(a.lettre("K").base), Ecran.Quiz),
         Section("Atelier", "Transcrire du latin", a.str(a.lettre("S").base), Ecran.Atelier),
-        Section("Lecture", "Vrais mots songhay", a.visuel(Transcripteur.mot("gao")), Ecran.Lecture),
+        Section("Lecture", "Vrais mots songhay", a.visuel(Contenu.REGIONS.first { it.latin == "gaawo" }.mots[0]), Ecran.Lecture),
     )
     val c = Teinte
 

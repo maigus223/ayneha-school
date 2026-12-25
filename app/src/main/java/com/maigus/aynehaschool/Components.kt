@@ -206,7 +206,7 @@ fun AynehaParagraphes(
     }
 }
 
-/** Carte couleur sable : le seul fond sur lequel on lit l'AYNEHA (contraste doux). */
+/** Carte couleur sable : le seul fond sur lequel on lit AYNEHA (contraste doux). */
 @Composable
 fun CarteSable(modifier: Modifier = Modifier, contenu: @Composable () -> Unit) {
     Box(

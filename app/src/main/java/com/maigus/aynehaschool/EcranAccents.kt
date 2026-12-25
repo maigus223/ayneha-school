@@ -73,7 +73,7 @@ fun EcranAccents(ouvrir: (Ecran) -> Unit, retour: () -> Unit) {
                 .navigationBarsPadding()
         ) {
             Paragraphe(
-                "L'AYNEHA a 4 accents : nasalisé, ouvert, double et muet. Avec les lettres, ils forment " +
+                "AYNEHA a 4 accents : nasalisé, ouvert, double et muet. Avec les lettres, ils forment " +
                     "${combinaisons.size} combinaisons. Une lettre ne porte jamais plus d'un accent à la fois."
             )
             fiches.forEach { f ->

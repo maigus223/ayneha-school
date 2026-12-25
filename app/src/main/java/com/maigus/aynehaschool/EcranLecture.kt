@@ -43,15 +43,15 @@ import androidx.compose.material3.OutlinedTextField
 
 /** Les niveaux de lecture. */
 enum class NiveauLecture(val titre: String, val detail: String) {
-    SYLLABES("Syllabes", "Consonne + voyelle, toutes les formes"),
+    SYLLABES("Syllabes", "Consonne + voyelle, celles des mots du lexique"),
     MOTS("Mots", "Mots du quotidien, jours et mois"),
-    LEXIQUE("Lexique", "Près de 400 mots par thème : chercher, lire et s'entraîner"),
-    NOMS("Noms", "Régions du Mali et patronymes songhay"),
+    LEXIQUE("Lexique", "Plus de 1 500 mots du lexique 04, par thème : chercher, lire et s'entraîner"),
+    NOMS("Noms", "Régions, cercles et communes du Mali, patronymes songhay"),
     PHRASES("Petites phrases", "Deux mots ou plus"),
     TEXTES("Textes", "Lire un texte entier"),
 }
 
-/** Un élément à lire : l'AYNEHA (mots) et la bonne lecture latine. */
+/** Un élément à lire : AYNEHA (mots) et la bonne lecture latine. */
 private data class ALire(val mots: List<List<Int>>, val latin: String, val sens: String?, val valide: Boolean)
 
 private const val NB_LECTURES = 10
@@ -104,7 +104,7 @@ private fun ChoixNiveau(test: Boolean, choisir: (NiveauLecture) -> Unit) {
             .padding(14.dp)
             .navigationBarsPadding()
     ) {
-        Paragraphe("Lis l'AYNEHA, puis choisis la bonne lecture en latin. Commence par les syllabes.")
+        Paragraphe("Lis AYNEHA, puis choisis la bonne lecture en latin. Commence par les syllabes.")
         // Bandeau seulement s'il reste vraiment des mots non validés (aujourd'hui : aucun).
         val nonValides = (Contenu.TOUS_LES_MOTS + Contenu.LEXIQUE + Contenu.NOMS + Contenu.PHRASES).count { !it.valide } +
             Contenu.TEXTES.count { !it.valide }
@@ -159,7 +159,7 @@ private fun reserve(n: NiveauLecture, test: Boolean): List<ALire> = when (n) {
                 ALire(listOf(pts), lecture, null, true)
             }
         }
-    }
+    }.filter { it.mots[0] in Lexique04.SYLLABES } // seulement les syllabes des mots du lexique 04
     NiveauLecture.MOTS -> Contenu.visibles(Contenu.TOUS_LES_MOTS, test).map { ALire(it.mots, it.latin, it.francais, it.valide) }
     NiveauLecture.LEXIQUE -> Contenu.visibles(Contenu.LEXIQUE, test).map { ALire(it.mots, it.latin, it.francais, it.valide) }
     NiveauLecture.NOMS -> Contenu.visibles(Contenu.NOMS, test).map { ALire(it.mots, it.latin, it.francais, it.valide) }

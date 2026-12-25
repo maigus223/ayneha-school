@@ -81,12 +81,13 @@ private fun creerQuestions(mode: ModeQuiz): List<Question> = (1..NB_QUESTIONS).m
             )
         }
         ModeQuiz.SYLLABES -> {
-            val c = Ayneha.CONSONNES.random()
-            val formes = FormeVoyelle.values()
-            val possibles = formes.flatMap { f -> f.voyelles().map { v -> syllabeEtLecture(c, v, f) } }
-                .distinctBy { it.second }
-                .shuffled()
-                .take(4)
+            // Seulement des syllabes qui existent dans les mots du lexique 04.
+            val parConsonne = Ayneha.CONSONNES.associateWith { c ->
+                FormeVoyelle.values().flatMap { f -> f.voyelles().map { v -> syllabeEtLecture(c, v, f) } }
+                    .filter { it.first in Lexique04.SYLLABES }
+                    .distinctBy { it.second }
+            }.filterValues { it.size >= 4 }
+            val possibles = parConsonne.values.random().shuffled().take(4)
             val bonne = (0..3).random()
             Question(Ayneha.visuel(possibles[bonne].first), null, possibles.map { it.second }, false, bonne)
         }

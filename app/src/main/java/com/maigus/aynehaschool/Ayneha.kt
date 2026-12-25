@@ -23,7 +23,7 @@ enum class Variante(val nom: String) {
     MUETTE("muette"),
 }
 
-/** Les 4 accents de l'AYNEHA. */
+/** Les 4 accents de AYNEHA. */
 enum class Accent(val nom: String, val variante: Variante) {
     NASALISE("nasalisé", Variante.NASALISEE),
     OUVERT("ouvert", Variante.OUVERTE),
@@ -171,7 +171,7 @@ object Ayneha {
     // Texte : points de code <-> chaînes
     // ---------------------------------------------------------------------
 
-    /** Un point de code -> chaîne (2 unités UTF-16 pour l'AYNEHA). */
+    /** Un point de code -> chaîne (2 unités UTF-16 pour AYNEHA). */
     fun str(cp: Int): String = String(Character.toChars(cp))
 
     /** Points de code d'une chaîne, sans jamais couper une paire de substitution. */

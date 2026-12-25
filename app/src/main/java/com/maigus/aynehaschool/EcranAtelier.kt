@@ -224,7 +224,7 @@ private fun OngletExercer() {
     if (reserve.isEmpty()) {
         Column(Modifier.fillMaxSize().padding(20.dp)) {
             Paragraphe(
-                "Les mots d'exercice arrivent bientôt : ils sont en cours de validation par l'auteur de l'AYNEHA. " +
+                "Les mots d'exercice arrivent bientôt : ils sont en cours de validation par l'auteur de AYNEHA. " +
                     "En attendant, entraîne-toi avec l'onglet « Transcrire »."
             )
         }

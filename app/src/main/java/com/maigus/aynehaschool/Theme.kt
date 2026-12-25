@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
  * Thème « Nuit du fleuve » :
  * - Bleu nuit : le ciel de Gao au-dessus du fleuve Niger.
  * - Orange : le soleil couchant sur les dunes, la couleur des actions.
- * - Sable : le fond sur lequel l'AYNEHA est toujours lu (contraste doux, moins de fatigue).
+ * - Sable : le fond sur lequel AYNEHA est toujours lu (contraste doux, moins de fatigue).
  * - Encre : la couleur des glyphes AYNEHA.
  * - Vert palmier doum et rouge terre : bonne réponse / à revoir.
  */

@@ -41,7 +41,7 @@ fun EcranAlphabet(ouvrir: (Ecran) -> Unit, retour: () -> Unit) {
                 .navigationBarsPadding()
         ) {
             Paragraphe(
-                "L'AYNEHA s'écrit de droite à gauche. Il n'a ni majuscules ni minuscules : chaque lettre " +
+                "AYNEHA s'écrit de droite à gauche. Il n'a ni majuscules ni minuscules : chaque lettre " +
                     "n'a qu'une seule forme. Voici les 27 lettres dans l'ordre alphabétique AYNEHA : " +
                     "d'abord les 5 voyelles, puis les 22 consonnes. Touche une lettre pour l'étudier."
             )

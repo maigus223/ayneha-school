@@ -52,7 +52,7 @@ object Transcripteur {
     private val SPECIALES = setOf('š', 'ŋ', 'ɲ', 'ɛ', 'ɔ', 'ã', 'ẽ', 'ĩ', 'õ', 'ũ')
 
     private val MIROIR = mapOf(
-        '?' to '؟', '(' to ')', ')' to '(', '[' to ']', ']' to '[', '{' to '}', '}' to '{'
+        '?' to '\u2E2E', '(' to ')', ')' to '(', '[' to ']', ']' to '[', '{' to '}', '}' to '{'
     )
 
     /** Touches rapides de l'atelier. */
@@ -167,6 +167,15 @@ object Transcripteur {
             if (!t.voyelle && t.mod == null) {
                 val suivant = out.getOrNull(k + 1)
                 if (suivant == null || !suivant.voyelle) t.mod = Mod.MUET
+            }
+        }
+        // Règle de l'auteur (21 déc. 2026), comme sur ayneha.org - en début de mot, n devant une consonne :
+        // nb -> mb, np -> mp (nbala -> mbala) ; nm -> mm ; devant toute autre consonne -> ŋ (nda -> ŋda, nga -> ŋga).
+        if (out.size > 1 && !out[0].voyelle && out[0].base == "N" && out[0].mod == Mod.MUET && !out[1].voyelle) {
+            when (out[1].base) {
+                "B", "P" -> out[0] = out[0].copy(base = "M")
+                "M" -> { val m = out[1]; out[1] = m.copy(mod = m.mod ?: Mod.DOUBLE, brut = out[0].brut + m.brut); out.removeAt(0) }
+                else -> out[0] = out[0].copy(base = "NG")
             }
         }
         return out

@@ -12,7 +12,7 @@ Entièrement hors connexion, aucune permission. Construite sur le modèle de NÈ
    Compose BOM 2024.02.00, Gradle 8.4).
 3. **Build → Clean Project**, puis lancer sur un téléphone (Android 8.0 / API 26 minimum).
 
-Paquet : `com.maigus.aynehaschool` - version 1.3.0 (versionCode 3).
+Paquet : `com.maigus.aynehaschool` - version 1.4.2 (versionCode 7).
 
 ## Version de test et version publiée
 
@@ -20,7 +20,7 @@ Paquet : `com.maigus.aynehaschool` - version 1.3.0 (versionCode 3).
   rouge « à valider » sur ceux qui ne sont pas encore validés.
 - **Release** (APK signé pour Naabiga et le site) : seuls les mots validés (`valide = true` dans
   `Contenu.kt`) s'affichent. Tout le contenu actuel a été validé par l'auteur le 13 oct. 2026 :
-  51 mots (dont jours et mois), 11 petites phrases, 20 noms de régions, 96 patronymes, 4 textes.
+  51 mots (dont jours et mois), 11 petites phrases, la capitale et les 19 régions, 188 cercles et communes du Mali, 95 patronymes, 4 textes ; l'écriture AYNEHA vient du lexique 04 de l'auteur.
 
 ## Contenu
 
@@ -36,7 +36,7 @@ Paquet : `com.maigus.aynehaschool` - version 1.3.0 (versionCode 3).
 | Quiz | 6 jeux de 10 questions, meilleur score gardé |
 | Atelier | Transcrire (latin → AYNEHA en direct, « Pourquoi ? », Copier, Partager en image) et S'exercer |
 | Lecture | Syllabes, mots, noms (régions, patronymes), petites phrases, textes (hymne, jours, mois, régions) |
-| Réglages | Thème automatique / clair / sombre, taille de l'AYNEHA, pseudo et horodatage des images |
+| Réglages | Thème automatique / clair / sombre, taille de AYNEHA, pseudo et horodatage des images |
 | À propos | L'écriture, l'application, les licences, la confidentialité, le contact |
 
 ## Choix importants
@@ -47,11 +47,11 @@ Paquet : `com.maigus.aynehaschool` - version 1.3.0 (versionCode 3).
 - **Décalage ancienne → nouvelle plage : +0x101F7C** (U+E000 → U+10FF7C), vérifié glyphe par glyphe.
 - **RTL pur** : Android traite les caractères PUA comme du texte « gauche à droite » ; chaque mot est
   donc inversé avant le dessin (`Ayneha.visuel`) et les mots sont posés de droite à gauche.
-- **Jamais de gras ni de soulignement sur l'AYNEHA** : l'emphase se fait par la taille.
+- **Jamais de gras ni de soulignement sur AYNEHA** : l'emphase se fait par la taille.
 - **Transcription** : portage fidèle du Transcripteur AYNEHA web (vérifié mot à mot sur 17 lignes de
   test), avec en plus **è = ɛ**, **ô = ɔ**, **gn + voyelle = G muette + N** et **ng = N muette + G** (règles du 13 oct. 2026 ; Ŋ seulement avec la touche ŋ).
 - **Images partagées** : fond blanc, « AYNEHA School » en orange #FF6600 en haut, pseudo et horodatage en bas.
-- **Thème « Nuit du fleuve »** : bleu nuit, orange, et l'AYNEHA toujours en encre sur fond sable.
+- **Thème « Nuit du fleuve »** : bleu nuit, orange, et AYNEHA toujours en encre sur fond sable.
 
 ## Structure
 
@@ -76,6 +76,36 @@ Voir le fichier `NOTICE`. En résumé :
 Code source : https://github.com/maigus223/ayneha-school
 
 Contact : gwokmt2q@duck.com
+
+## Version 1.4.2 (25 déc. 2026)
+
+- Textes en français corrigés dans le lexique et les listes (accents et fautes de frappe : « nièce », « pancréas », « monnaie », « connaissance »...). Ces fautes viennent de la colonne « français » du lexique 04 : les corriger aussi dans le fichier Excel avant de régénérer `Lexique04.kt`.
+- « AYNEHA » s'écrit sans article dans tous les textes.
+- Aucun mot songhay ni aucune écriture AYNEHA modifiés.
+
+## Version 1.4.1 (22 déc. 2026)
+
+- **Lexique 04 mis à jour** : 22 mots ajoutés au thème « Divers » (dont hãdara « étoile », sɔŋɔy, hɛnna, jiibi « sale, saleté », hujja...), soit 1 501 mots par thème.
+- Écritures corrigées du lexique reprises : tõbuktu (Tombouctou), parfagnam (G muet + N).
+
+## Version 1.4.0 (21 déc. 2026)
+
+- Tout le contenu de lecture vient maintenant du lexique 04 de l'auteur
+  (« LEXIQUE-GLOBAL-LATIN-SONGHAY-04-AYNEHA »), avec l'écriture AYNEHA de sa colonne AYNEHA, telle quelle :
+  - **Lexique** : 1 479 entrées (au lieu de près de 400), tous les thèmes sauf « Lexique informatique » ;
+  - **Mois, jours, capitale et régions** : orthographe corrigée du lexique 04 (dadawbeeri, bĩkuna, cekɔnna...) ;
+  - **Noms** : 188 cercles et communes du Mali en plus des régions, et les 95 patronymes du lexique 04 ;
+  - **Mots et petites phrases** : même liste, écriture AYNEHA reprise du lexique 04 (jiibi et hujja gardent l'écriture de l'auteur).
+- **Nombres en toutes lettres** : règles du lexique 04 (« ŋda » entre les groupes), même code que AYNEHA NumConvert 1.4.0,
+  vérifié sur les 353 nombres du lexique ; l'écriture AYNEHA vient du lexique.
+- **Hymne** : version du 20 déc. 2026 (« ŋda », « ŋga », « ŋdi », bɔrcin, ɲali, naaneyyã).
+- **Syllabes** (Lecture > Syllabes et Quiz > Lire la syllabe) : seulement les syllabes qui existent
+  dans les mots du lexique 04. Le syllabaire garde le tableau complet de l'alphabet.
+- Accueil : le mot « gaawo » (Gao) du lexique 04.
+- Atelier (transcription) : mêmes règles que le transcripteur de ayneha.org 4.0 - en début de mot n devant une consonne : nb/np → mb/mp, nm → mm, sinon → ŋ (nda → ŋda),
+  et « ? » devient « ⸮ » (en miroir), comme dans le lexique 04.
+- Police Ayneha Pro 4.0.
+- `versionCode` 5 / `versionName` 1.4.0.
 
 ## Version 1.3.0 (17 oct. 2026)
 

@@ -39,7 +39,7 @@ fun EcranAPropos(retour: () -> Unit) {
 
             TitreSection("L'écriture AYNEHA")
             Paragraphe(
-                "L'AYNEHA est un alphabet original pour écrire la langue songhay, conçu et créé par " +
+                "AYNEHA est un alphabet original pour écrire la langue songhay, conçu et créé par " +
                     "Mahamadou Issiaka MAIGA (MAIGUS), originaire de Gao. Il s'écrit de droite à gauche, " +
                     "sans majuscules ni minuscules : 5 voyelles, 22 consonnes, 4 accents, 10 chiffres."
             )

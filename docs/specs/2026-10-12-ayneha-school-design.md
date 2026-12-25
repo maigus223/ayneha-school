@@ -13,7 +13,7 @@ Application Android d'apprentissage de l'écriture AYNEHA (songhay), sur le mod�
   - Un caractère = 2 unités UTF-16 (paire de substitution) : toute manipulation passe par des listes de points de code (`Int`), jamais par des `Char`.
   - Décalage ancienne → nouvelle plage : **+0x101F7C** (U+E000 → U+10FF7C).
 - RTL pur : les points de code PUA sont « forts LTR » pour Android ; chaque mot est donc inversé avant dessin, et les mots sont posés de droite à gauche.
-- **Jamais de gras** ni de soulignement sur l'AYNEHA ; l'emphase se fait par la taille.
+- **Jamais de gras** ni de soulignement sur AYNEHA ; l'emphase se fait par la taille.
 
 ## 2. Données AYNEHA
 
@@ -46,7 +46,7 @@ Application Android d'apprentissage de l'écriture AYNEHA (songhay), sur le mod�
 
 - Bleu nuit #0E1A30 (fond sombre), #182B4D (cartes), orange #F07C22 (actions), sable #F5EDDF (lecture AYNEHA), encre #18213A (glyphes), vert palmier doum #3E9A72 (juste), terre #C9472F (à revoir).
 - Thème clair : fond sable #F6F0E4, cartes #FFFBF4, barres en bleu nuit.
-- L'AYNEHA est toujours dessiné en encre sur sable, quel que soit le thème (contraste doux).
+- AYNEHA est toujours dessiné en encre sur sable, quel que soit le thème (contraste doux).
 - Frise de losanges orange (nattes et tissages), silhouette du Tombeau des Askia sur l'accueil.
 
 ## 5. Partage en image (comme le clavier AYNEHA, adapté)

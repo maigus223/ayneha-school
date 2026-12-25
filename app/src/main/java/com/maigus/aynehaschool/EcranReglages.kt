@@ -51,7 +51,7 @@ fun EcranReglages(retour: () -> Unit) {
 
             TitreSection("Taille du texte AYNEHA")
             Text(
-                "L'AYNEHA ne s'écrit jamais en gras : pour le mettre en valeur, on l'agrandit.",
+                "AYNEHA ne s'écrit jamais en gras : pour le mettre en valeur, on l'agrandit.",
                 color = c.texte2, fontSize = 12.sp
             )
             Slider(
